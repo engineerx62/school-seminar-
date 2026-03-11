@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Seminar - AbuZaid Khan</title>
+    <style>
+        /* Reset and Basic Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transpar#42445A #42445Aent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #012b26;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Main Poster Container */
+        .app-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Invisible Hotspots (Buttons) */
+        .hotspot-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            width: 75%;
+            height: 13%;
+            left: 12.5%;
+            background: rgba(255, 255, 255, 0); /* Invisible */
+            border-radius: 20px;
+        }
+
+        /* Exact Positions for your Poster */
+        #quran-btn { top: 28.5%; }
+        #roza-btn { top: 44.5%; }
+        #zakat-btn { top: 60.5%; }
+
+        /* PDF Viewer Overlay */
+        #pdf-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+        }
+
+        #pdf-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Premium Close Button */
+        .close-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #012b26;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            cursor: pointer;
+            z-index: 110;
+            text-transform: uppercase;
+            font-size: 14px;
+            border: 2px solid #fff;
+        }
+
+        /* Mobile full screen fix */
+        @media screen and (max-aspect-ratio: 9/16) {
+            .poster-img { object-fit: cover; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <img src="img.png" alt="Seminar Poster" class="poster-img">
+
+        <div class="hotspot-layer">
+            <div id="quran-btn" class="hotspot" onclick="showPDF('quran.pdf')"></div>
+            <div id="roza-btn" class="hotspot" onclick="showPDF('roza.pdf')"></div>
+            <div id="zakat-btn" class="hotspot" onclick="showPDF('zakat.pdf')"></div>
+        </div>
+    </div>
+
+    <div id="pdf-overlay">
+        <div class="close-btn" onclick="hidePDF()">✖ Back to website</div>
+        <iframe id="pdf-frame" src=""></iframe>
+    </div>
+
+    <script>
+        function showPDF(file) {
+            const overlay = document.getElementById('pdf-overlay');
+            const frame = document.getElementById('pdf-frame');
+            
+            // PDF load ho rahi hai...
+            frame.src = file; 
+            overlay.style.display = 'flex';
+        }
+
+        function hidePDF() {
+            const overlay = document.getElementById('pdf-overlay');
+            const frame = document.getElementById('pdf-frame');
+            
+            overlay.style.display = 'none';
+            frame.src = ''; // Screen clear
+        }
+    </script>
+
+</body>
+</html>
